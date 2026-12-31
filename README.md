@@ -8,7 +8,7 @@ A web app that lets a person communicate using physical gestures when they canno
 
 ## Live demo
 
-**[https://gesturevoice.amplify.app](https://preview-bcry--gesturevoice.amplify.app)**
+**[https://preview-bcry--gesturevoice.amplify.app](https://preview-bcry--gesturevoice.amplify.app)**
 
 A "Try demo" button on the sign-in screen runs the classifier against pre-recorded sample movements with no account required.
 

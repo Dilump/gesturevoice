@@ -1,0 +1,28 @@
+/* Home page styles. Imported before App.css, so existing App.css rules take priority. */
+.gv-home-header, .gv-home-main { box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding: 12px 16px; }
+.gv-home-main { display: flex; flex-direction: column; gap: 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+.gv-home-header-top, .gv-home-header-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gv-home-logo, .gv-subheader-title { font-weight: 700; }
+.gv-home-greeting { text-align: center; }
+.gv-home-greeting p, .gv-home-greeting h1 { margin: 4px 0; }
+.gv-home-role-cards, .gv-home-sec-cards { display: flex; flex-direction: column; gap: 12px; }
+.gv-role-card, .gv-sec-card { width: 100%; box-sizing: border-box; border: 1px solid #4a4658; border-radius: 16px; background: #24222c; color: #fff; font: inherit; cursor: pointer; }
+.gv-role-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 16px; min-height: 120px; }
+.gv-role-speak { border-color: #b586f5; }
+.gv-role-card:disabled { opacity: .6; cursor: not-allowed; }
+.gv-role-icon { font-size: 40px; }
+.gv-role-label { font-size: 22px; font-weight: 700; }
+.gv-role-locked-hint { font-size: 16px; }
+.gv-sec-card { display: flex; align-items: center; gap: 12px; padding: 16px; text-align: left; }
+.gv-sec-label, .gv-sec-desc { display: block; }
+.gv-sec-label { font-weight: 700; }
+.gv-sec-icon { font-size: 28px; }
+.gv-home-progress-card { border: 1px solid #b586f5; border-radius: 16px; padding: 16px; }
+.gv-home-progress-list { list-style: none; padding: 0; }
+.gv-home-progress-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.gv-home-progress-cta, .gv-btn-back { min-height: 48px; padding: 0 16px; border: 1px solid #b586f5; border-radius: 12px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.gv-howto-list { list-style: none; padding: 0; }
+.gv-howto-list li { display: flex; gap: 12px; margin-bottom: 16px; }
+.gv-howto-num { font-weight: 700; color: #b586f5; }
+.gv-howto-safety { border: 1px solid #d9a441; border-radius: 12px; padding: 12px; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

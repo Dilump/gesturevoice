@@ -1,0 +1,140 @@
+/* GestureVoice "Aurora Glass" theme. Import AFTER App.css. */
+:root { color-scheme: dark; }
+html, body { margin: 0; background: #0a0b1e; }
+body {
+  display: block; min-width: 0; min-height: 100dvh; color: #eef7f4;
+  font-family: "Avenir Next", ui-rounded, system-ui, sans-serif; line-height: 1.5;
+  background: radial-gradient(900px 500px at 85% -10%, #3b2a8f 0%, transparent 70%),
+              radial-gradient(700px 500px at -10% 110%, #0b5d73 0%, transparent 70%), #0a0b1e;
+  background-attachment: fixed;
+}
+#root { --lime: #8b7bff; --aqua: #3ee0ff; --coral: #ff7a66; --panel: #ffffff10; --line: #ffffff26; --muted: #b9bde0;
+  width: 100%; max-width: none; margin: 0; padding: 0; border: 0; text-align: left; min-height: 100dvh; display: block; }
+#root *, #root *::before, #root *::after { box-sizing: border-box; }
+#root h1, #root h2 { color: #fff; letter-spacing: -.03em; }
+
+/* layout */
+#root .gv-layout { width: 100%; max-width: none; min-height: 100dvh; margin: 0; background: transparent; }
+#root .gv-header, #root .gv-home-header { width: 100%; max-width: 1100px; margin: 0 auto; padding: 16px 20px; background: transparent; border: 0; }
+#root .gv-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#root .gv-subheader-title { flex: 1; font-size: 20px; font-weight: 700; }
+#root .gv-main { width: 100%; max-width: 760px; margin: 0 auto; padding: 8px 20px calc(48px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 16px; }
+#root .gv-home-logo { font-size: 20px; font-weight: 800; color: var(--lime); }
+
+/* buttons and inputs */
+#root button { font: inherit; font-weight: 600; min-height: 48px; padding: 10px 18px; border-radius: 14px; border: 1px solid var(--line); background: #12303600; color: #eef7f4; cursor: pointer; transition: transform .15s, border-color .15s; }
+#root button:hover:not(:disabled) { border-color: var(--aqua); transform: translateY(-1px); }
+#root button:disabled { opacity: .45; cursor: not-allowed; }
+#root button:focus-visible, #root input:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#root .gv-btn-primary, #root .gv-btn-listen, #root .gv-btn-ack, #root .gv-btn-correct, #root .gv-home-progress-cta { background: var(--lime); border-color: var(--lime); color: #0a0b1e; }
+#root .gv-btn-record, #root .gv-btn-test, #root .gv-btn-check { border-color: var(--aqua); color: var(--aqua); }
+#root .gv-btn-stop, #root .gv-btn-wrong { background: var(--coral); border-color: var(--coral); color: #2a0703; }
+#root input[type=text], #root input[type=email], #root input[type=password] { width: 100%; min-height: 50px; padding: 10px 14px; font: inherit; color: #fff; background: #12132c; border: 1px solid var(--line); border-radius: 14px; }
+#root input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--lime); }
+
+/* sign in */
+#root .gv-center { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+#root .gv-card { width: 100%; max-width: 440px; padding: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 30px 80px #0008; }
+#root .gv-title { color: var(--lime); }
+#root .gv-form, #root .gv-form label, #root .gv-demo-entry { display: flex; flex-direction: column; gap: 10px; }
+#root .gv-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+#root .gv-tabs button.active { background: #8b7bff55; border-color: var(--aqua); }
+#root .gv-demo-entry { margin-top: 16px; text-align: center; color: var(--muted); }
+
+/* home */
+#root .gv-home-main { width: 100%; max-width: 1100px; margin: 0 auto; padding: 8px 20px 48px; display: flex; flex-direction: column; gap: 16px; }
+#root .gv-home-greeting { position: relative; overflow: hidden; text-align: left; padding: 36px 28px; border-radius: 28px; background: var(--lime); color: #0a0b1e; }
+#root .gv-home-greeting::after { content: ""; position: absolute; right: -90px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; border: 2px solid #0a0b1e55; box-shadow: 0 0 0 28px #0a0b1e14, 0 0 0 58px #0a0b1e0d; }
+#root .gv-home-heading { color: #0a0b1e; font-size: clamp(36px, 6vw, 64px); line-height: 1; margin: 12px 0; }
+#root .gv-home-tagline { font-size: 22px; font-weight: 600; }
+#root .gv-home-role-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+#root .gv-home-sec-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+#root .gv-role-card, #root .gv-sec-card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; }
+#root .gv-role-card { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 190px; padding: 24px; text-align: left; }
+#root .gv-role-speak { background: linear-gradient(150deg, #8b7bff44, #ffffff10); border-color: var(--aqua); }
+#root .gv-role-icon { font-size: 44px; }
+#root .gv-role-label { font-size: 24px; }
+#root .gv-role-locked-hint, #root .gv-sec-desc { display: block; font-weight: 400; color: var(--muted); font-size: 16px; }
+#root .gv-sec-card { display: flex; align-items: center; gap: 16px; padding: 20px; text-align: left; }
+#root .gv-sec-label { display: block; }
+
+/* cards */
+#root .gv-listen-panel, #root .gv-item, #root .gv-cg-item, #root .gv-quality-panel, #root .gv-feedback, #root .gv-home-progress-card, #root .gv-howto-list li, #root .gv-howto-safety, #root .gv-result, #root .gv-add-form { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 18px; color: #eef7f4; }
+#root .gv-listen-panel { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; padding: 36px 20px; }
+#root .gv-listen-asleep { border-color: var(--aqua); }
+#root .gv-listen-awake { border-color: var(--lime); }
+@media (prefers-reduced-motion: reduce) { #root * , #root *::before { animation: none !important; transition: none !important; } }
+#root .gv-listen-status { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 20px; }
+#root .gv-last-spoken { font-size: 34px; font-weight: 800; color: var(--lime); }
+#root .gv-listen-buttons, #root .gv-listen-start-wrap { width: 100%; }
+#root .gv-btn-listen, #root .gv-btn-stop { width: 100%; min-height: 64px; font-size: 20px; }
+#root .gv-listen-missing { color: var(--muted); font-size: 16px; }
+#root .gv-test-row { display: flex; flex-direction: column; gap: 10px; }
+#root .gv-add-form { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+#root .gv-phrase-input { flex: 1 1 220px; }
+#root .gv-section-label { color: var(--muted); font-weight: 700; margin-top: 8px; }
+#root .gv-list, #root .gv-cg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+#root .gv-item { list-style: none; }
+#root .gv-item-top, #root .gv-item-bottom, #root .gv-cg-item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+#root .gv-item-bottom { margin-top: 14px; }
+#root .gv-phrase, #root .gv-cg-phrase { flex: 1; font-size: 21px; font-weight: 700; }
+#root .gv-pips { display: flex; gap: 6px; }
+#root .gv-pip { width: 12px; height: 12px; border-radius: 50%; background: #ffffff22; }
+#root .gv-pip-filled { background: var(--lime); }
+#root .gv-urgent, #root .gv-cg-urgent { border-left: 6px solid var(--coral); }
+#root .gv-badge { background: var(--coral); color: #2a0703; border-radius: 99px; padding: 2px 10px; font-size: 13px; margin-left: 8px; }
+#root .gv-cg-urgent-banner, #root .gv-cg-error, #root .gv-error { background: #3a1713; border: 1px solid var(--coral); border-radius: 16px; padding: 14px; color: #ffd9d3; }
+#root .gv-cg-time, #root .gv-cg-acked-label, #root .gv-date, #root .gv-empty { color: var(--muted); }
+#root .gv-howto-list { list-style: none; padding: 0; display: grid; gap: 14px; }
+#root .gv-howto-list li { display: flex; gap: 16px; }
+#root .gv-howto-num { color: var(--lime); font-size: 30px; font-weight: 800; }
+
+/* laptop */
+@media (min-width: 900px) {
+  #root .gv-home-main { display: grid; grid-template-columns: 1fr 1.25fr; align-items: stretch; gap: 20px; }
+  #root .gv-home-greeting { grid-column: 1; grid-row: 1 / span 3; display: flex; flex-direction: column; justify-content: center; min-height: 460px; }
+  #root .gv-home-progress-card, #root .gv-home-role-cards, #root .gv-home-sec-cards { grid-column: 2; }
+  #root .gv-home-sec-cards { grid-template-columns: 1fr 1fr; }
+  #root .gv-main:has(.gv-list), #root .gv-main:has(.gv-cg-list) { max-width: 1100px; }
+  #root .gv-list, #root .gv-cg-list { grid-template-columns: 1fr 1fr; }
+}
+
+/* Aurora Glass extras */
+#root .gv-btn-primary, #root .gv-btn-listen, #root .gv-btn-ack, #root .gv-btn-correct, #root .gv-home-progress-cta { background: linear-gradient(135deg, #8b7bff, #3ee0ff); border-color: transparent; color: #0a0b1e; }
+#root .gv-listen-panel, #root .gv-role-card, #root .gv-sec-card, #root .gv-item, #root .gv-cg-item, #root .gv-card, #root .gv-side { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 12px 40px #0005; }
+#root .gv-card { background: #ffffff10; }
+#root .gv-home-greeting { background: linear-gradient(135deg, #8b7bff, #3ee0ff, #ff6ad5, #8b7bff); background-size: 300% 300%; animation: gv-flow 12s ease infinite; color: #0a0b1e; }
+@keyframes gv-flow { 50% { background-position: 100% 100%; } }
+#root .gv-home-greeting::after { animation: gv-breathe 4s ease-in-out infinite; }
+@keyframes gv-breathe { 50% { transform: scale(1.15); } }
+#root .gv-svg { width: 40px; height: 40px; color: var(--aqua); flex: none; }
+#root .gv-sec-icon .gv-svg { width: 28px; height: 28px; }
+#root .gv-role-card, #root .gv-sec-card, #root .gv-item, #root .gv-cg-item, #root .gv-listen-panel, #root .gv-side { animation: gv-rise .5s ease both; }
+#root .gv-home-role-cards > :nth-child(2), #root .gv-list > :nth-child(2), #root .gv-cg-list > :nth-child(2) { animation-delay: .08s; }
+#root .gv-home-sec-cards > * { animation-delay: .16s; }
+@keyframes gv-rise { from { opacity: 0; translate: 0 14px; } }
+#root .gv-orb { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; background: #8b7bff18; }
+#root .gv-orb span { width: 62px; height: 62px; border-radius: 50%; background: linear-gradient(135deg, #8b7bff, #3ee0ff); }
+#root .gv-orb-off span { opacity: .4; }
+#root .gv-orb-asleep span { animation: gv-breathe 3s ease-in-out infinite; }
+#root .gv-orb-awake { animation: gv-ripple 1.4s ease-out infinite; }
+#root .gv-orb-awake span { animation: gv-breathe 1s ease-in-out infinite; }
+#root .gv-wave { display: block; width: 100%; height: 90px; }
+#root .gv-side { background: #ffffff10; border: 1px solid #ffffff26; border-radius: 22px; padding: 18px; }
+#root .gv-side h2 { margin: 0 0 12px; font-size: 18px; }
+#root .gv-side-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid transparent; transition: background .3s, border-color .3s; }
+#root .gv-side-row.active { background: #8b7bff33; border-color: var(--aqua); }
+@media (min-width: 900px) {
+  #root .gv-main.gv-speak { max-width: 1100px; display: grid; grid-template-columns: 2fr 1fr; align-items: start; }
+  #root .gv-speak > :not(.gv-side) { grid-column: 1; }
+  #root .gv-speak > .gv-side { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+}
+@media (prefers-reduced-motion: reduce) { #root *, #root *::before, #root *::after { animation: none !important; transition: none !important; } }
+
+/* extra side margin on phones */
+@media (max-width: 600px) {
+  #root .gv-layout, #root .gv-center { padding-left: 12px; padding-right: 12px; }
+}
+#root .gv-to-landing { position: fixed; top: 16px; left: 16px; z-index: 5; }
+#root .gv-to-landing { position: absolute; top: 16px; left: max(24px, calc(50% - 236px)); }
+@media (max-width: 600px) { #root .gv-to-landing + .gv-center { padding-top: 96px; } }
