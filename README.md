@@ -8,7 +8,7 @@ A web app that lets a person communicate using physical gestures when they canno
 
 ## Live demo
 
-**https://preview-bcry--gesturevoice.amplify.app**
+**https://gesturevoice.amplify.app**
 
 Choose **Try demo** on the landing page. No account is needed.
 
