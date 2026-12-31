@@ -1,0 +1,17 @@
+{
+  "project": {
+    "name": "gesturevoice-c2d62a"
+  },
+  "local": {
+    "frontend_port": 5173,
+    "endpoint": "http://localhost:3001",
+    "db_url": "postgresql://amplify_admin@localhost:5432/amplify",
+    "gui_url": "http://localhost:54323",
+    "port": 3001,
+    "db_port": 5432,
+    "gui_port": 54323,
+    "mail_port": 8025,
+    "mail_url": "http://localhost:8025",
+    "image": "public.ecr.aws/k2e6k2x7/local@sha256:760a68b281f797d8b518916d68cfd2ca5e664f8bb1f0aa50ecfbd3a037a15f72"
+  }
+}
