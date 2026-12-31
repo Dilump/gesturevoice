@@ -1,6 +1,6 @@
 # GestureVoice
 
-A web app that lets a person communicate using physical gestures when they cannot speak. The phone's accelerometer and gyroscope detect movement; a k-nearest-neighbour classifier identifies which phrase was intended; the browser speaks it aloud. A caregiver screen shows a timestamped alert history and lets the caregiver acknowledge each message, with the acknowledgement reflected back on the patient screen in real time.
+A web app that lets a person communicate using physical gestures when they cannot speak. The phone's accelerometer and gyroscope detect movement; a k-nearest-neighbour classifier identifies which phrase was intended; the browser speaks it aloud. A caregiver screen shows a timestamped alert history and lets the caregiver acknowledge each message, with the acknowledgement reflected back on the patient screen within a few seconds.
 
 > **This is a prototype, not a medical device.** It has not been clinically validated, is not CE or FDA cleared, and must not be used as the sole means of communication in any safety-critical or medical setting.
 
@@ -8,9 +8,9 @@ A web app that lets a person communicate using physical gestures when they canno
 
 ## Live demo
 
-**[https://preview-bcry--gesturevoice.amplify.app](https://preview-bcry--gesturevoice.amplify.app)**
+**https://preview-bcry--gesturevoice.amplify.app**
 
-A "Try demo" button on the sign-in screen runs the classifier against pre-recorded sample movements with no account required.
+Choose **Try demo** on the landing page. No account is needed.
 
 ---
 
@@ -27,7 +27,6 @@ A "Try demo" button on the sign-in screen runs the classifier against pre-record
 - Shows "Caregiver has seen it" once the caregiver acknowledges the latest alert.
 - **Test gesture** — one-shot recording that shows and speaks the classifier's prediction.
 - **Check my gestures** — leave-one-out quality check that flags pairs of phrases whose recordings are too similar or labels whose recordings are too inconsistent for reliable classification.
-- **Export samples** — downloads all gesture recordings as JSON (no personal data) in the same format as the demo data file.
 
 **Caregiver screen**
 - Lists all alerts for the signed-in account, newest first, with relative timestamps.
@@ -37,10 +36,9 @@ A "Try demo" button on the sign-in screen runs the classifier against pre-record
 - **Enable sound** — plays a two-tone beep for each new unacknowledged urgent alert (requires a tap to unlock audio on iOS).
 
 **Demo mode**
-- Pre-recorded motion samples for Help and Water gestures (plus Idle and Wake as training-only labels).
-- Each sample card shows a waveform of the accelerometer channels and a Play button that runs `features()` → `classify()` → `speechSynthesis`.
-- Labelled clearly as recorded data, not live sensor input.
-
+- **Wave to say "Bye"** (on a phone): an on-screen guide, then a 3-2-1 countdown. This uses a simple rule that counts changes of direction, not the k-NN classifier.
+- **Play** a recorded Help, Water or normal-movement sample. These run through the same `features()` → `classify()` code as the app, then are spoken.
+- The caregiver message in the demo is simulated.
 ---
 
 ## How it works
@@ -68,15 +66,9 @@ DeviceMotion events → resample to 100 rows × 6 channels (ax, ay, az, α, β, 
 
 | Service | Role |
 |---|---|
-| **AWS Amplify Gen 3** | Hosting (CDN, HTTPS, CI/CD from Git), backend orchestration |
-| **Amazon Aurora Serverless (Postgres)** | Stores `gestures` (phrase definitions + motion samples) and `alerts` (spoken events + acknowledgements) |
-| **Amplify Auth** | Email/password sign-up and sign-in; session JWT used as the Data API bearer token |
-| **Amplify Data API** | PostgREST-compatible REST layer over Postgres, row-level security enforced per request |
-| **AWS WAF** | Managed firewall on every Amplify Gen 3 deployment |
-| **Amazon CloudWatch** | Access and application logs |
-
-Row-level security policies ensure every database query is scoped to the signed-in user's own rows. No server-side code runs outside the managed backend.
-
+| **AWS Amplify** | Hosting and backend deployment |
+| **Amplify Auth** | Email and password sign-up and sign-in |
+| **Amplify database (Postgres)** | Stores gestures and alerts, with row-level security |
 ---
 
 ## Local setup
@@ -85,12 +77,12 @@ Row-level security policies ensure every database query is scoped to the signed-
 
 - Node.js 22.12 or newer
 - Docker (for the local backend stack)
-- An AWS account with the Amplify Gen 3 CLI: `npm install -g @aws/amplify-backend-cli`
+- An AWS account and a recent AWS CLI that supports `aws amplifygen3`
 
 **Steps**
 
 ```bash
-git clone <repo>
+git clone https://github.com/Dilump/gesturevoice.git
 cd gesturevoice
 npm install
 
@@ -104,13 +96,7 @@ Verification email links during sign-up go to Mailpit at `http://localhost:8025`
 
 **Demo data**
 
-`src/demo-data.json` contains synthetic recordings used by the demo screen. To replace it with real recordings:
-
-1. Sign in, record ≥ 3 samples for each gesture including Idle and Wake.
-2. Click **Export samples** in the header.
-3. Rename the downloaded file to `demo-data.json` and replace `src/demo-data.json`.
-4. Rebuild (`npm run build`) or let the dev server pick it up.
-
+`src/demo-data.json` holds the motion recordings used by the demo screen.
 ---
 
 ## Limitations
